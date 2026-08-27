@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Crack the Code</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<div class="container">
+    <!-- TITLE -->
+    <section class="intro">
+        <h1>
+            Crack the <span>Code.</span>
+        </h1>
+        <p class="description">
+            Find the hidden 4-digit code.
+            Use the clues and crack it in 8 attempts.
+        </p>
+    </section>
+    <!-- HOW TO PLAY -->
+    <section class="how">
+        <div class="how-title">
+            <p class="section-title">
+                HOW TO PLAY
+            </p>
+            <h2>
+                Three steps.<br>
+                One secret code.
+            </h2>
+        </div>
+        <div class="steps">
+            <div class="step pink">
+                <span>01</span>
+                <h3>GUESS</h3>
+                <p>
+                    Enter any 4-digit number.
+                </p>
+            </div>
+            <div class="step purple">
+                <span>02</span>
+                <h3>CHECK</h3>
+                <p>
+                    Use the colors as clues.
+                </p>
+            </div>
+            <div class="step yellow">
+                <span>03</span>
+                <h3>CRACK</h3>
+                <p>
+                    Find the secret code.
+                </p>
+            </div>
+        </div>
+    </section>
+    <!-- GAME -->
+    <section class="game" id="game">
+        <div class="game-header">
+            <div>
+                <h2>Enter your guess</h2>
+                <p>
+                    Every color gives you a clue.
+                </p>
+            </div>
+            <div class="attempts">
+                <strong id="count">0</strong>
+                <span>
+                    / 8<br>
+                    TRIES
+                </span>
+            </div>
+        </div>
+        <!-- INPUTS -->
+        <div class="inputs">
+            <input type="text" maxlength="1" inputmode="numeric">
+            <input type="text" maxlength="1" inputmode="numeric">
+            <input type="text" maxlength="1" inputmode="numeric">
+            <input type="text" maxlength="1" inputmode="numeric">
+        </div>
+        <!-- CHECK BUTTON -->
+        <button class="check" onclick="checkCode()">
+            CHECK CODE
+            <span>→</span>
+        </button>
+        <!-- MESSAGE -->
+        <p id="message"></p>
+        <!-- HISTORY -->
+        <div id="history"></div>
+        <!-- LEGEND -->
+        <div class="legend">
+            <div>
+                <i class="green"></i>
+                Right place
+            </div>
+            <div>
+                <i class="yellow"></i>
+                Wrong place
+            </div>
+            <div>
+                <i class="gray"></i>
+                Not in code
+            </div>
+        </div>
+    </section>
+    <!-- NEW GAME -->
+    <button class="new" onclick="newGame()">
+        ↻ NEW GAME
+    </button>
+</div>
+<script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
